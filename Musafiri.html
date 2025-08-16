@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Musafiri Coffee Shop - SPA</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f5f5f5;
+      color: #333;
+    }
+    header {
+      background-color: #6f4e37;
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+    }
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    .section {
+      display: none;
+      padding: 40px;
+    }
+    .active {
+      display: block;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .gallery img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .price-card {
+      background-color: white;
+      margin: 20px 0;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .buy-btn {
+      background-color: #6f4e37;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .buy-btn:hover {
+      background-color: #4b3426;
+    }
+    input, textarea, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    footer {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Musafiri Coffee Shop ☕</h1>
+  <nav>
+    <a onclick="showSection('home')">Home</a>
+    <a onclick="showSection('booking')">Booking</a>
+    <a onclick="showSection('privacy')">Privacy</a>
+    <a onclick="showSection('account')">Account</a>
+  </nav>
+</header>
+
+<section id="home" class="section active">
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=80" alt="Coffee 1">
+    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80" alt="Coffee 2">
+    <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=800&q=80" alt="Coffee 3">
+  </div>
+
+  <div class="price-card">
+    <h2>Espresso</h2>
+    <p>Price: 1500 RWF</p>
+    <button class="buy-btn" onclick="buyCoffee('Espresso')">Buy Now</button>
+  </div>
+
+  <div class="price-card">
+    <h2>Latte</h2>
+    <p>Price: 2000 RWF</p>
+    <button class="buy-btn" onclick="buyCoffee('Latte')">Buy Now</button>
+  </div>
+
+  <div class="price-card">
+    <h2>Cappuccino</h2>
+    <p>Price: 2500 RWF</p>
+    <button class="buy-btn" onclick="buyCoffee('Cappuccino')">Buy Now</button>
+  </div>
+</section>
+
+<section id="booking" class="section">
+  <h2>Book Your Coffee</h2>
+  <form onsubmit="submitBooking(event)">
+    <input type="text" placeholder="Your Name" required>
+    <input type="tel" placeholder="Phone Number" required>
+    <textarea placeholder="Your Coffee Order" required></textarea>
+    <button type="submit">Submit Booking</button>
+  </form>
+</section>
+
+<section id="privacy" class="section">
+  <h2>Privacy Policy</h2>
+  <p>We respect your privacy. Your information is safe with us and will not be shared with third parties.</p>
+</section>
+
+<section id="account" class="section">
+  <h2>Login and Upload Profile Picture</h2>
+  <form onsubmit="handleAccountForm(event)">
+    <input type="text" id="username" placeholder="Username" required>
+    <input type="password" id="password" placeholder="Password" required>
+    <label for="profileImage">Upload Profile Picture</label>
+    <input type="file" id="profileImage" accept="image/*" onchange="previewImage(event)" required>
+    <div style="margin-top: 20px;">
+      <img id="profilePic" src="" alt="Your Profile Picture" style="display:none; max-width: 200px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+    </div>
+    <button type="submit">Submit</button>
+  </form>
+</section>
+
+<footer>
+  <p>&copy; 2025 Musafiri Coffee Shop. All rights reserved.</p>
+  <p>Contact us: musafiripascal1234@gmail.com | +250 793748211</p>
+</footer>
+
+<script>
+  function showSection(sectionId) {
+    const sections = document.querySelectorAll('.section');
+    sections.forEach(section => {
+      section.classList.remove('active');
+    });
+    document.getElementById(sectionId).classList.add('active');
+  }
+
+  function buyCoffee(coffeeName) {
+    alert('You selected ' + coffeeName + '! Thank you for your order.');
+  }
+
+  function submitBooking(event) {
+    event.preventDefault();
+    alert('Your booking has been submitted successfully!');
+  }
+
+  function previewImage(event) {
+    const image = document.getElementById('profilePic');
+    image.src = URL.createObjectURL(event.target.files[0]);
+    image.style.display = 'block';
+  }
+
+  function handleAccountForm(event) {
+    event.preventDefault();
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+    const image = document.getElementById('profileImage').files[0];
+    if (!username || !password || !image) {
+      alert('Please fill in all fields and upload a profile picture.');
+      return;
+    }
+    alert('Welcome ' + username + '! Your account info has been submitted.');
+  }
+</script>
+
+</body>
+</html>
